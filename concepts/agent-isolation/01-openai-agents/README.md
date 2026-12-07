@@ -347,3 +347,9 @@ Documentation:
 - [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/)
 - [Docker Sandboxes get started](https://docs.docker.com/ai/sandboxes/get-started/)
 - [Ollama](https://ollama.com/)
+
+## Next Sample
+
+[08-claude-agentsubstrate](../08-claude-agentsubstrate/README.md) shows how
+Cadence can record and recover individual agent turns instead of wrapping a
+complete isolated agent run in one Activity.

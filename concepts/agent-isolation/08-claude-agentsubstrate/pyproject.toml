@@ -1,0 +1,13 @@
+[project]
+name = "concept-08-claude-agentsubstrate"
+version = "0.1.0"
+description = "Durable Cadence agent turns with an isolated tool runtime"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "cadence-python-client @ git+https://github.com/cadence-workflow/cadence-python-client.git@e80731839d2f92fb947f9d7fc76350a79e8811a8",
+    "httpx>=0.28,<1",
+]
+
+[project.optional-dependencies]
+claude = ["anthropic>=0.60,<1"]

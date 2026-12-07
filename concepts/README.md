@@ -42,6 +42,9 @@ This table of contents lists only checked-in Concept examples.
 - [01-openai-agents](agent-isolation/01-openai-agents/README.md):
   Minimal OpenAI Agents SDK greeting running inside a Docker Sandbox microVM
   managed by one host Cadence Activity against local Ollama (`qwen2.5:0.5b`).
+- [08-claude-agentsubstrate](agent-isolation/08-claude-agentsubstrate/README.md):
+  Durable model and tool turns with human approval and an optional Agent
+  Substrate sandbox.
 
 When an approved example is added, removed, renamed, or moved, update this
 table of contents and any affected neighboring example README links in the same
