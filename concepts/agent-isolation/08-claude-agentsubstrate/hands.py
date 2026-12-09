@@ -8,7 +8,7 @@ from pathlib import Path
 import httpx
 from cadence import activity
 
-from fixture import READ, REPLACE, UPDATED, run_tool, valid_tool
+from sandbox.fixture import READ, REPLACE, UPDATED, run_tool, valid_tool
 
 SPACE = "cadence-agent-demo"
 TEMPLATE = "greeting-fixture"

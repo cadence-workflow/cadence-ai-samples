@@ -45,8 +45,8 @@ wheels = [
 
 [[package]]
 name = "cadence-python-client"
-version = "0.4.2.dev16+ge80731839"
-source = { git = "https://github.com/cadence-workflow/cadence-python-client.git?rev=e80731839d2f92fb947f9d7fc76350a79e8811a8#e80731839d2f92fb947f9d7fc76350a79e8811a8" }
+version = "0.4.2"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "grpcio" },
     { name = "grpcio-status" },
@@ -54,6 +54,10 @@ dependencies = [
     { name = "prometheus-client" },
     { name = "protobuf" },
     { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/a5/1c/bdb5de6999c1ca96e77393c52fd89d79263e403b00fa187b289d24ed2225/cadence_python_client-0.4.2.tar.gz", hash = "sha256:765da097448ccd8a2ac926cf979bd137f4536676279534c65222f12949b92ff2", size = 577611, upload-time = "2026-12-08T18:51:18.691Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/03/44/107ae8c54b2c3a7698b83db940d2cbc37dae6e86fc986c745e32a783055a/cadence_python_client-0.4.2-py3-none-any.whl", hash = "sha256:3d013d64b52584dd912518a9e642a074ace33a9f3299b693b8173520f84ee85e", size = 388104, upload-time = "2026-12-08T18:51:17.141Z" },
 ]
 
 [[package]]
@@ -82,7 +86,7 @@ claude = [
 [package.metadata]
 requires-dist = [
     { name = "anthropic", marker = "extra == 'claude'", specifier = ">=0.60,<1" },
-    { name = "cadence-python-client", git = "https://github.com/cadence-workflow/cadence-python-client.git?rev=e80731839d2f92fb947f9d7fc76350a79e8811a8" },
+    { name = "cadence-python-client", specifier = "==0.4.2" },
     { name = "httpx", specifier = ">=0.28,<1" },
 ]
 provides-extras = ["claude"]

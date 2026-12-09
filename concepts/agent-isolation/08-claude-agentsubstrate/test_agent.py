@@ -11,7 +11,7 @@ from cadence.api.v1.service_workflow_pb2 import GetWorkflowExecutionHistoryReque
 from cadence.worker import Worker
 
 from brain import APPROVAL_SIGNAL, WORKFLOW, registry
-from fixture import ORIGINAL, READ, REPLACE, UPDATED, run_tool
+from sandbox.fixture import ORIGINAL, READ, REPLACE, UPDATED, run_tool
 from hands import SPACE, _ate, model_turn
 from main import DOMAIN, PROMPT, TARGET, TASK_LIST, pending_approval, result
 

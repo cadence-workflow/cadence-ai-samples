@@ -5,7 +5,7 @@ description = "Durable Cadence agent turns with an isolated tool runtime"
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
 dependencies = [
-    "cadence-python-client @ git+https://github.com/cadence-workflow/cadence-python-client.git@e80731839d2f92fb947f9d7fc76350a79e8811a8",
+    "cadence-python-client == v0.4.2",
     "httpx>=0.28,<1",
 ]
 

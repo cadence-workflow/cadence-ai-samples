@@ -5,7 +5,7 @@ from datetime import timedelta
 from cadence import Registry, workflow
 from cadence.error import ActivityFailure
 
-from fixture import REPLACE, valid_tool
+from sandbox.fixture import REPLACE, valid_tool
 from hands import create_fixture, delete_fixture, execute_tool, model_turn, suspend_fixture
 
 WORKFLOW = "DurableGreetingAgent"

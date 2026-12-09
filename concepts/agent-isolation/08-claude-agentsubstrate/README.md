@@ -54,7 +54,7 @@ offset into the new run. It does not reset the total turn budget.
 
 [`hands.py`](hands.py) is the activity boundary. The Substrate variant uses a
 short-lived loopback proxy which wakes the actor when the next tool connects.
-The [actor](actor.py) exposes one fixed synthetic file, not a terminal or a
+The [actor](sandbox/actor.py) exposes one fixed synthetic file, not a terminal or a
 general filesystem. Replacing the same value again after a lost reply is
 idempotent; if the expected old value does not match, the tool reports an error.
 The local synthetic fixture lives under `.tmp/scripted/` on the Worker host,
@@ -124,13 +124,13 @@ NODE_ARCH=$(kubectl --context "$ATE_CONTEXT" get nodes \
   KO_DOCKER_REPO=localhost:5001 hack/run-tool.sh ko build \
     --base-import-paths --platform="linux/$NODE_ARCH" ./cmd/ateworker-gvisor
 )
-docker build --platform "linux/$NODE_ARCH" -t localhost:5001/cadence-agent-fixture:prototype .
+docker build --platform "linux/$NODE_ARCH" -t localhost:5001/cadence-agent-fixture:prototype ./sandbox
 docker push localhost:5001/cadence-agent-fixture:prototype
-kubectl --context "$ATE_CONTEXT" apply -f worker-pool.yaml
+kubectl --context "$ATE_CONTEXT" apply -f sandbox/worker-pool.yaml
 "$KUBECTL_ATE" --context "$ATE_CONTEXT" create atespace cadence-agent-demo
 FIXTURE_IMAGE=$(docker image inspect localhost:5001/cadence-agent-fixture:prototype \
   --format '{{index .RepoDigests 0}}')
-sed "s|FIXTURE_IMAGE|$FIXTURE_IMAGE|" actor-template.yaml |
+sed "s|FIXTURE_IMAGE|$FIXTURE_IMAGE|" sandbox/actor-template.yaml |
   "$KUBECTL_ATE" --context "$ATE_CONTEXT" create actor-template -f -
 ```
 
@@ -184,7 +184,7 @@ no API key.
 
 ## References
 
-- [`brain.py`](brain.py), [`hands.py`](hands.py), [`actor.py`](actor.py)
+- [`brain.py`](brain.py), [`hands.py`](hands.py), [`sandbox/actor.py`](sandbox/actor.py)
 - [Cadence Python SDK](https://github.com/cadence-workflow/cadence-python-client)
 - [Substrate CLI](https://github.com/agent-substrate/substrate/blob/7b9999d6637b30911104b75c56160d187de96c5e/docs/reference/kubectl-ate.md)
 - [Claude Messages API](https://platform.claude.com/docs/en/api/messages)
