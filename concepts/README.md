@@ -47,9 +47,10 @@ This table of contents lists only checked-in Concept examples.
   Pod on local Kind managed by one host Cadence Activity (`k8s-agent-sandbox`)
   with Calico `NetworkPolicy` and `ollama-egress-proxy` against local Ollama
   (`qwen2.5:0.5b`).
-- [08-claude-agentsubstrate](agent-isolation/08-claude-agentsubstrate/README.md):
-  Durable model and tool turns with human approval and an optional Agent
-  Substrate sandbox.
+- [01-c-agentsubstrate-agent-call](agent-isolation/01-c-agentsubstrate-agent-call/README.md):
+  Minimal OpenAI Agents SDK greeting running inside an Agent Substrate gVisor
+  sandbox on local Kind, managed by one host Cadence Activity, with a Substrate
+  egress policy and Ollama proxy (`qwen2.5:0.5b`).
 
 When an approved example is added, removed, renamed, or moved, update this
 table of contents and any affected neighboring example README links in the same

@@ -1,0 +1,10 @@
+[project]
+name = "concept-01-c-agentsubstrate-agent-call"
+version = "0.1.0"
+description = "Run a greeting agent in an Agent Substrate sandbox from Cadence"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "cadence-python-client==0.4.2",
+    "httpx>=0.28,<1",
+]

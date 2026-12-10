@@ -1,0 +1,19 @@
+metadata:
+  atespace: cadence-concept-01-c
+  name: greeting-agent
+workerSelector:
+  matchLabels:
+    workload: cadence-concept-01-c
+containers:
+  - name: agent
+    image: AGENT_IMAGE
+    wakeupProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+resources:
+  limits:
+    cpuMillicores: 500
+    memoryBytes: 268435456
+snapshotConfig:
+  preferredFidelity: SNAPSHOT_FIDELITY_MEMORY

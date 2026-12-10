@@ -328,12 +328,14 @@ sandbox escape test. Do not reset or overwrite an existing global policy.
 
 ## References
 
-Sibling lesson variant:
+Sibling lesson variants:
 
 - [01-b-agent-sandbox-agent-call](../01-b-agent-sandbox-agent-call/README.md):
   Same greeting lesson running inside a Kubernetes Agent Sandbox Pod on local
   Kind (shared Linux VM kernel) with Calico `NetworkPolicy` and
   `ollama-egress-proxy`.
+- [01-c-agentsubstrate-agent-call](../01-c-agentsubstrate-agent-call/README.md):
+  Same greeting lesson running inside an Agent Substrate gVisor sandbox.
 
 Source files in reading order (grouped by where they run):
 
@@ -354,9 +356,3 @@ Documentation:
 - [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/)
 - [Docker Sandboxes get started](https://docs.docker.com/ai/sandboxes/get-started/)
 - [Ollama](https://ollama.com/)
-
-## Next Sample
-
-[08-claude-agentsubstrate](../08-claude-agentsubstrate/README.md) shows how
-Cadence can record and recover individual agent turns instead of wrapping a
-complete isolated agent run in one Activity.
