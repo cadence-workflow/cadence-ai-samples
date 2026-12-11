@@ -45,7 +45,9 @@ finally:
 
 The CLI proxy binds to a temporary loopback port and wakes the actor when the
 Activity connects. The [actor](sandbox/actor.py) runs the agent and returns the
-greeting over HTTP. Cadence records the prompt and result as one Activity.
+greeting over HTTP. The Worker uses Python's standard HTTP client against
+that loopback port. It does not follow redirects and only accepts a small,
+uncompressed JSON response. Cadence records the prompt and result as one Activity.
 
 The [Substrate policy](sandbox/egress-policy.yaml) allows outbound HTTP to the
 Ollama proxy service on port `8080`. The [proxy](sandbox/ollama-egress-proxy.yaml)
@@ -156,6 +158,9 @@ kubectl --context "$ATE_CONTEXT" -n cadence-concept-01-c \
 ### Run the Workflow
 
 Install the host dependencies and start the Worker from the sample directory.
+Use the terminal where you exported `KUBECTL_ATE` and `ATE_CONTEXT` in
+**Prepare Substrate**. In a fresh terminal, set `SUBSTRATE` to the checkout
+path and repeat those two exports before starting the Worker.
 Expect `Worker polling domain=default task_list=concept-01-c-agentsubstrate`.
 
 ```bash
@@ -175,8 +180,9 @@ domain. Expect `Completed`, a short greeting as the result, and one
 `concept.run_substrate_agent` Activity in History. To try another prompt,
 edit `PROMPT` in [`start.py`](start.py) and submit a new Workflow.
 
-Check that the Activity removed its temporary actor. Expect no actors in the
-sample's atespace after the Workflow completes:
+From a terminal with `KUBECTL_ATE` and `ATE_CONTEXT` exported, check that the
+Activity removed its temporary actor. Expect no actors in the sample's
+atespace after the Workflow completes:
 
 ```bash
 "$KUBECTL_ATE" --context "$ATE_CONTEXT" get actors -a cadence-concept-01-c
@@ -189,10 +195,24 @@ that actor:
 "$KUBECTL_ATE" --context "$ATE_CONTEXT" delete actor <actor-name> -a cadence-concept-01-c
 ```
 
+### Finish
+
+Once the Workflow has completed, press **Ctrl+C** in the Worker terminal.
+Keep the setup if you plan to run the sample again. To remove only this
+sample's resources and leave the Kind cluster running, confirm no actors
+remain, then delete the actor template, atespace, and Kubernetes namespace
+in that order:
+
+```bash
+"$KUBECTL_ATE" --context "$ATE_CONTEXT" delete actor-template greeting-agent -a cadence-concept-01-c &&
+  "$KUBECTL_ATE" --context "$ATE_CONTEXT" delete atespace cadence-concept-01-c &&
+  kubectl --context "$ATE_CONTEXT" delete namespace cadence-concept-01-c
+```
+
 ### Run the offline tests
 
-Run the lifecycle tests without Cadence, Substrate, or Ollama. Expect three
-passing tests covering success, a failed model call, and a lost create reply.
+Run the tests without Cadence, Substrate, or Ollama. Expect eight passing tests
+covering actor lifecycle, proxy startup diagnostics, and greeting response checks.
 
 ```bash
 uv run python -m unittest -v
