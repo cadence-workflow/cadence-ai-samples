@@ -1,0 +1,6 @@
+rules:
+  - http:
+      hostnames:
+        - ollama-egress-proxy.cadence-concept-01-c.svc.cluster.local
+      ports:
+        numbers: [8080]

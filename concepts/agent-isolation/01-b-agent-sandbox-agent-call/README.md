@@ -497,9 +497,10 @@ Deleting the cluster removes its sandbox components and loaded images. Repeat **
 
 ## References
 
-### Related example
+### Sibling lesson variants
 
 - [Docker Sandboxes sample](../01-a-docker-sandboxes-agent-call/README.md): runs the same greeting agent in a Docker Sandbox microVM.
+- [Agent Substrate sample](../01-c-agentsubstrate-agent-call/README.md): runs the same greeting agent in an Agent Substrate gVisor sandbox.
 
 ### Read the source
 

@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cadence-concept-01-c
+---
+apiVersion: ate.dev/v1
+kind: WorkerPool
+metadata:
+  name: cadence-concept-01-c
+  namespace: cadence-concept-01-c
+  labels:
+    workload: cadence-concept-01-c
+spec:
+  replicas: 1
+  workerImage: localhost:5001/ateworker-gvisor:latest
+  sandboxClasses:
+    - name: gvisor
+  template:
+    resources:
+      requests:
+        cpu: 250m
+        memory: 1Gi
+      limits:
+        cpu: "1"
+        memory: 1Gi
